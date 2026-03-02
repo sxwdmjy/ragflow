@@ -1,4 +1,5 @@
 import { NextMessageInputOnPressEnterParameter } from '@/components/message-input/next';
+import { externalApiBase } from '@/utils/api';
 import message from '@/components/ui/message';
 import { MessageType, SharedFrom } from '@/constants/chat';
 import {
@@ -51,7 +52,7 @@ export const useSendSharedMessage = () => {
     useCreateNextSharedConversation();
   const { handleInputChange, value, setValue } = useHandleMessageInputChange();
   const { send, answer, done, stopOutputMessage } = useSendMessageWithSse(
-    `/api/v1/${from === SharedFrom.Agent ? 'agentbots' : 'chatbots'}/${conversationId}/completions`,
+    `${externalApiBase}/${from === SharedFrom.Agent ? 'agentbots' : 'chatbots'}/${conversationId}/completions`,
   );
   const {
     derivedMessages,

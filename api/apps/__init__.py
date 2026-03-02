@@ -22,7 +22,7 @@ from pathlib import Path
 from quart import Blueprint, Quart, request, g, current_app, session, jsonify
 from itsdangerous.url_safe import URLSafeTimedSerializer as Serializer
 from quart_cors import cors
-from common.constants import StatusEnum, RetCode
+from common.constants import StatusEnum, RetCode, RAGFLOW_BASE_PATH
 from api.db.db_models import close_connection, APIToken
 from api.db.services import UserService
 from api.utils.json_encode import CustomJSONEncoder
@@ -268,9 +268,10 @@ def register_page(page_path):
     page_name = getattr(page, "page_name", page_name)
     sdk_path = "\\sdk\\" if sys.platform.startswith("win") else "/sdk/"
     restful_api_path = "\\restful_apis\\" if sys.platform.startswith("win") else "/restful_apis/"
-    url_prefix = (
+    path_suffix = (
         f"/api/{API_VERSION}" if sdk_path in path or restful_api_path in path else f"/{API_VERSION}/{page_name}"
     )
+    url_prefix = f"{RAGFLOW_BASE_PATH.rstrip('/')}{path_suffix}"
 
     app.register_blueprint(page.manager, url_prefix=url_prefix)
     return url_prefix

@@ -1,0 +1,46 @@
+# Docker Compose override for RAGFlow with external MySQL and Redis.
+# Use this when MySQL and Redis are provided externally (not in Docker).
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose-external-db.yml up -d
+#
+# Prerequisites:
+#   1. Configure .env with external MySQL and Redis connection:
+#      MYSQL_HOST=your-mysql-host      # e.g. host.docker.internal for host machine
+#      MYSQL_PORT=3306
+#      MYSQL_PASSWORD=your-password
+#      MYSQL_DBNAME=rag_flow
+#      REDIS_HOST=your-redis-host
+#      REDIS_PORT=6379
+#      REDIS_PASSWORD=your-password
+#
+#   2. Create database on external MySQL:
+#      CREATE DATABASE IF NOT EXISTS rag_flow;
+#
+#   3. Ensure RAGFlow container can reach external MySQL and Redis.
+#      For host machine: use host.docker.internal (Docker Desktop) or host IP.
+
+include:
+  - ./docker-compose.yml
+
+services:
+  # Exclude MySQL - use external service
+  mysql:
+    profiles:
+      - internal-db
+
+  # Exclude Redis - use external service
+  redis:
+    profiles:
+      - internal-db
+
+  # RAGFlow without depends_on (external MySQL/Redis)
+  ragflow-cpu:
+    depends_on: {}
+    profiles:
+      - cpu
+
+  ragflow-gpu:
+    depends_on: {}
+    profiles:
+      - gpu

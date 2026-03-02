@@ -30,8 +30,13 @@ from roles import RoleMgr
 from api.common.exceptions import AdminException
 from common.versions import get_ragflow_version
 from api.utils.api_utils import generate_confirmation_token
+from common.constants import RAGFLOW_BASE_PATH
 
-admin_bp = Blueprint("admin", __name__, url_prefix="/api/v1/admin")
+admin_bp = Blueprint(
+    "admin",
+    __name__,
+    url_prefix=f"{RAGFLOW_BASE_PATH.rstrip('/')}/api/v1/admin",
+)
 
 
 @admin_bp.route("/ping", methods=["GET"])

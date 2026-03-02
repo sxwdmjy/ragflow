@@ -1,7 +1,9 @@
-let api_host = `/v1`;
-const ExternalApi = `/api`;
+const basePath = (import.meta.env.VITE_BASE_URL || "/").replace(/\/$/, "") || "";
+const api_host = `${basePath}/v1`;
+const ExternalApi = `${basePath}/api`;
+const externalApiBase = `${basePath}/api/v1`;
 
-export { ExternalApi, api_host };
+export { ExternalApi, api_host, externalApiBase };
 
 export default {
   // user
@@ -151,7 +153,7 @@ export default {
   // next chat
   listNextDialog: `${api_host}/dialog/next`,
   fetchExternalChatInfo: (id: string) =>
-    `${ExternalApi}${api_host}/chatbots/${id}/info`,
+    `${externalApiBase}/chatbots/${id}/info`,
 
   // file manager
   listFile: `${api_host}/file/list`,
@@ -204,13 +206,13 @@ export default {
   fetchAgentLogsById: (canvasId: string, sessionId: string) =>
     `${api_host}/canvas/${canvasId}/sessions/${sessionId}`,
   fetchExternalAgentInputs: (canvasId: string) =>
-    `${ExternalApi}${api_host}/agentbots/${canvasId}/inputs`,
+    `${externalApiBase}/agentbots/${canvasId}/inputs`,
   prompt: `${api_host}/canvas/prompts`,
   cancelDataflow: (id: string) => `${api_host}/canvas/cancel/${id}`,
   downloadFile: `${api_host}/canvas/download`,
-  testWebhook: (id: string) => `${ExternalApi}${api_host}/webhook_test/${id}`,
+  testWebhook: (id: string) => `${externalApiBase}/webhook_test/${id}`,
   fetchWebhookTrace: (id: string) =>
-    `${ExternalApi}${api_host}/webhook_trace/${id}`,
+    `${externalApiBase}/webhook_trace/${id}`,
 
   // explore
 
@@ -235,28 +237,28 @@ export default {
   getSearchList: `${api_host}/search/list`,
   deleteSearch: `${api_host}/search/rm`,
   getSearchDetail: `${api_host}/search/detail`,
-  getSearchDetailShare: `${ExternalApi}${api_host}/searchbots/detail`,
+  getSearchDetailShare: `${externalApiBase}/searchbots/detail`,
   updateSearchSetting: `${api_host}/search/update`,
-  askShare: `${ExternalApi}${api_host}/searchbots/ask`,
-  mindmapShare: `${ExternalApi}${api_host}/searchbots/mindmap`,
-  getRelatedQuestionsShare: `${ExternalApi}${api_host}/searchbots/related_questions`,
-  retrievalTestShare: `${ExternalApi}${api_host}/searchbots/retrieval_test`,
+  askShare: `${externalApiBase}/searchbots/ask`,
+  mindmapShare: `${externalApiBase}/searchbots/mindmap`,
+  getRelatedQuestionsShare: `${externalApiBase}/searchbots/related_questions`,
+  retrievalTestShare: `${externalApiBase}/searchbots/retrieval_test`,
 
   // memory
-  createMemory: `${ExternalApi}${api_host}/memories`,
-  getMemoryList: `${ExternalApi}${api_host}/memories`,
+  createMemory: `${externalApiBase}/memories`,
+  getMemoryList: `${externalApiBase}/memories`,
   getMemoryConfig: (id: string) =>
-    `${ExternalApi}${api_host}/memories/${id}/config`,
-  deleteMemory: (id: string) => `${ExternalApi}${api_host}/memories/${id}`,
-  getMemoryDetail: (id: string) => `${ExternalApi}${api_host}/memories/${id}`,
+    `${externalApiBase}/memories/${id}/config`,
+  deleteMemory: (id: string) => `${externalApiBase}/memories/${id}`,
+  getMemoryDetail: (id: string) => `${externalApiBase}/memories/${id}`,
   updateMemorySetting: (id: string) =>
-    `${ExternalApi}${api_host}/memories/${id}`,
+    `${externalApiBase}/memories/${id}`,
   deleteMemoryMessage: (data: { memory_id: string; message_id: string }) =>
-    `${ExternalApi}${api_host}/messages/${data.memory_id}:${data.message_id}`,
+    `${externalApiBase}/messages/${data.memory_id}:${data.message_id}`,
   getMessageContent: (data: { memory_id: string; message_id: string }) =>
-    `${ExternalApi}${api_host}/messages/${data.memory_id}:${data.message_id}/content`,
+    `${externalApiBase}/messages/${data.memory_id}:${data.message_id}/content`,
   updateMessageState: (data: { memory_id: string; message_id: string }) =>
-    `${ExternalApi}${api_host}/messages/${data.memory_id}:${data.message_id}`,
+    `${externalApiBase}/messages/${data.memory_id}:${data.message_id}`,
 
   // data pipeline
   fetchDataflow: (id: string) => `${api_host}/dataflow/get/${id}`,
@@ -266,65 +268,65 @@ export default {
   runDataflow: `${api_host}/dataflow/run`,
 
   // admin
-  adminLogin: `${ExternalApi}${api_host}/admin/login`,
-  adminLogout: `${ExternalApi}${api_host}/admin/logout`,
-  adminListUsers: `${ExternalApi}${api_host}/admin/users`,
-  adminCreateUser: `${ExternalApi}${api_host}/admin/users`,
+  adminLogin: `${externalApiBase}/admin/login`,
+  adminLogout: `${externalApiBase}/admin/logout`,
+  adminListUsers: `${externalApiBase}/admin/users`,
+  adminCreateUser: `${externalApiBase}/admin/users`,
   adminSetSuperuser: (username: string) =>
-    `${ExternalApi}${api_host}/admin/users/${username}/admin`,
+    `${externalApiBase}/admin/users/${username}/admin`,
   adminGetUserDetails: (username: string) =>
-    `${ExternalApi}${api_host}/admin/users/${username}`,
+    `${externalApiBase}/admin/users/${username}`,
   adminUpdateUserStatus: (username: string) =>
-    `${ExternalApi}${api_host}/admin/users/${username}/activate`,
+    `${externalApiBase}/admin/users/${username}/activate`,
   adminUpdateUserPassword: (username: string) =>
-    `${ExternalApi}${api_host}/admin/users/${username}/password`,
+    `${externalApiBase}/admin/users/${username}/password`,
   adminDeleteUser: (username: string) =>
-    `${ExternalApi}${api_host}/admin/users/${username}`,
+    `${externalApiBase}/admin/users/${username}`,
   adminListUserDatasets: (username: string) =>
-    `${ExternalApi}${api_host}/admin/users/${username}/datasets`,
+    `${externalApiBase}/admin/users/${username}/datasets`,
   adminListUserAgents: (username: string) =>
-    `${ExternalApi}${api_host}/admin/users/${username}/agents`,
+    `${externalApiBase}/admin/users/${username}/agents`,
 
-  adminListServices: `${ExternalApi}${api_host}/admin/services`,
+  adminListServices: `${externalApiBase}/admin/services`,
   adminShowServiceDetails: (serviceId: string) =>
-    `${ExternalApi}${api_host}/admin/services/${serviceId}`,
+    `${externalApiBase}/admin/services/${serviceId}`,
 
-  adminListRoles: `${ExternalApi}${api_host}/admin/roles`,
-  adminListRolesWithPermission: `${ExternalApi}${api_host}/admin/roles_with_permission`,
+  adminListRoles: `${externalApiBase}/admin/roles`,
+  adminListRolesWithPermission: `${externalApiBase}/admin/roles_with_permission`,
   adminGetRolePermissions: (roleName: string) =>
-    `${ExternalApi}${api_host}/admin/roles/${roleName}/permissions`,
+    `${externalApiBase}/admin/roles/${roleName}/permissions`,
   adminAssignRolePermissions: (roleName: string) =>
-    `${ExternalApi}${api_host}/admin/roles/${roleName}/permission`,
+    `${externalApiBase}/admin/roles/${roleName}/permission`,
   adminRevokeRolePermissions: (roleName: string) =>
-    `${ExternalApi}${api_host}/admin/roles/${roleName}/permission`,
-  adminCreateRole: `${ExternalApi}${api_host}/admin/roles`,
+    `${externalApiBase}/admin/roles/${roleName}/permission`,
+  adminCreateRole: `${externalApiBase}/admin/roles`,
   adminDeleteRole: (roleName: string) =>
-    `${ExternalApi}${api_host}/admin/roles/${roleName}`,
+    `${externalApiBase}/admin/roles/${roleName}`,
   adminUpdateRoleDescription: (roleName: string) =>
-    `${ExternalApi}${api_host}/admin/roles/${roleName}`,
+    `${externalApiBase}/admin/roles/${roleName}`,
 
   adminUpdateUserRole: (username: string) =>
-    `${ExternalApi}${api_host}/admin/users/${username}/role`,
+    `${externalApiBase}/admin/users/${username}/role`,
   adminGetUserPermissions: (username: string) =>
-    `${ExternalApi}${api_host}/admin/users/${username}/permissions`,
+    `${externalApiBase}/admin/users/${username}/permissions`,
 
-  adminListResources: `${ExternalApi}${api_host}/admin/roles/resource`,
+  adminListResources: `${externalApiBase}/admin/roles/resource`,
 
-  adminListWhitelist: `${ExternalApi}${api_host}/admin/whitelist`,
-  adminCreateWhitelistEntry: `${ExternalApi}${api_host}/admin/whitelist/add`,
+  adminListWhitelist: `${externalApiBase}/admin/whitelist`,
+  adminCreateWhitelistEntry: `${externalApiBase}/admin/whitelist/add`,
   adminUpdateWhitelistEntry: (id: number) =>
-    `${ExternalApi}${api_host}/admin/whitelist/${id}`,
+    `${externalApiBase}/admin/whitelist/${id}`,
   adminDeleteWhitelistEntry: (email: string) =>
-    `${ExternalApi}${api_host}/admin/whitelist/${email}`,
-  adminImportWhitelist: `${ExternalApi}${api_host}/admin/whitelist/batch`,
+    `${externalApiBase}/admin/whitelist/${email}`,
+  adminImportWhitelist: `${externalApiBase}/admin/whitelist/batch`,
 
-  adminGetSystemVersion: `${ExternalApi}${api_host}/admin/version`,
+  adminGetSystemVersion: `${externalApiBase}/admin/version`,
 
   // Sandbox settings
-  adminListSandboxProviders: `${ExternalApi}${api_host}/admin/sandbox/providers`,
+  adminListSandboxProviders: `${externalApiBase}/admin/sandbox/providers`,
   adminGetSandboxProviderSchema: (providerId: string) =>
-    `${ExternalApi}${api_host}/admin/sandbox/providers/${providerId}/schema`,
-  adminGetSandboxConfig: `${ExternalApi}${api_host}/admin/sandbox/config`,
-  adminSetSandboxConfig: `${ExternalApi}${api_host}/admin/sandbox/config`,
-  adminTestSandboxConnection: `${ExternalApi}${api_host}/admin/sandbox/test`,
+    `${externalApiBase}/admin/sandbox/providers/${providerId}/schema`,
+  adminGetSandboxConfig: `${externalApiBase}/admin/sandbox/config`,
+  adminSetSandboxConfig: `${externalApiBase}/admin/sandbox/config`,
+  adminTestSandboxConnection: `${externalApiBase}/admin/sandbox/test`,
 };

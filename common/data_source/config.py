@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import cast
 
+from common.constants import RAGFLOW_BASE_PATH
+
 
 def get_current_tz_offset() -> int:
     # datetime now() gets local time, datetime.now(timezone.utc) gets UTC time.
@@ -231,8 +233,16 @@ OAUTH_GOOGLE_DRIVE_CLIENT_ID = os.environ.get("OAUTH_GOOGLE_DRIVE_CLIENT_ID", ""
 OAUTH_GOOGLE_DRIVE_CLIENT_SECRET = os.environ.get(
     "OAUTH_GOOGLE_DRIVE_CLIENT_SECRET", ""
 )
-GOOGLE_DRIVE_WEB_OAUTH_REDIRECT_URI = os.environ.get("GOOGLE_DRIVE_WEB_OAUTH_REDIRECT_URI", "http://localhost:9380/v1/connector/google-drive/oauth/web/callback")
-GMAIL_WEB_OAUTH_REDIRECT_URI = os.environ.get("GMAIL_WEB_OAUTH_REDIRECT_URI", "http://localhost:9380/v1/connector/gmail/oauth/web/callback")
+
+_OAUTH_BASE = f"http://localhost:9380{RAGFLOW_BASE_PATH.rstrip('/')}"
+GOOGLE_DRIVE_WEB_OAUTH_REDIRECT_URI = os.environ.get(
+    "GOOGLE_DRIVE_WEB_OAUTH_REDIRECT_URI",
+    f"{_OAUTH_BASE}/v1/connector/google-drive/oauth/web/callback",
+)
+GMAIL_WEB_OAUTH_REDIRECT_URI = os.environ.get(
+    "GMAIL_WEB_OAUTH_REDIRECT_URI",
+    f"{_OAUTH_BASE}/v1/connector/gmail/oauth/web/callback",
+)
 
 CONFLUENCE_OAUTH_TOKEN_URL = "https://auth.atlassian.com/oauth/token"
 RATE_LIMIT_MESSAGE_LOWERCASE = "Rate limit exceeded".lower()
@@ -242,7 +252,10 @@ _DEFAULT_PAGINATION_LIMIT = 1000
 _PROBLEMATIC_EXPANSIONS = "body.storage.value"
 _REPLACEMENT_EXPANSIONS = "body.view.value"
 
-BOX_WEB_OAUTH_REDIRECT_URI = os.environ.get("BOX_WEB_OAUTH_REDIRECT_URI", "http://localhost:9380/v1/connector/box/oauth/web/callback")
+BOX_WEB_OAUTH_REDIRECT_URI = os.environ.get(
+    "BOX_WEB_OAUTH_REDIRECT_URI",
+    f"{_OAUTH_BASE}/v1/connector/box/oauth/web/callback",
+)
 
 GITHUB_CONNECTOR_BASE_URL = os.environ.get("GITHUB_CONNECTOR_BASE_URL") or None
 

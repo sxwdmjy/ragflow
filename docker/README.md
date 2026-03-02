@@ -16,6 +16,8 @@
   Sets up environment for RAGFlow and its dependencies.
 - **docker-compose-base.yml**  
   Sets up environment for RAGFlow's dependencies: Elasticsearch/[Infinity](https://github.com/infiniflow/infinity), MySQL, MinIO, and Redis.
+- **docker-compose-external-db.yml**  
+  Override file for using external MySQL and Redis (excludes MySQL and Redis containers). See [External MySQL and Redis](#-external-mysql-and-redis).
 
 > [!CAUTION]
 > We do not actively maintain **docker-compose-CN-oc9.yml**, **docker-compose-macos.yml**, so use them at your own risk. However, you are welcome to file a pull request to improve any of them.
@@ -198,6 +200,34 @@ The [.env](./.env) file contains important environment variables for Docker.
 
 
 ## 📋 Setup Examples
+
+### 🗄️ External MySQL and Redis
+
+When MySQL and Redis are provided externally (e.g., cloud RDS, self-hosted), use the override file to exclude their containers:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose-external-db.yml up -d
+```
+
+**Prerequisites:**
+
+1. Configure `.env` with external connection details:
+   ```bash
+   MYSQL_HOST=your-mysql-host      # e.g. host.docker.internal or external IP
+   MYSQL_PORT=3306
+   MYSQL_PASSWORD=your-password
+   MYSQL_DBNAME=rag_flow
+   REDIS_HOST=your-redis-host
+   REDIS_PORT=6379
+   REDIS_PASSWORD=your-password
+   ```
+
+2. Create the database on external MySQL:
+   ```sql
+   CREATE DATABASE IF NOT EXISTS rag_flow;
+   ```
+
+3. Ensure the RAGFlow container can reach external MySQL and Redis (network, security groups, etc.).
 
 ### 🔒 HTTPS Setup
 
