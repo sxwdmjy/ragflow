@@ -28,7 +28,8 @@ enum WebhookTraceTabType {
 const WebhookSheet = ({ hideModal }: RunSheetProps) => {
   const { t } = useTranslation();
   const { id } = useParams();
-  const text = `${location.protocol}//${location.host}/api/v1/webhook_test/${id}`;
+  const basePath = (import.meta.env.VITE_BASE_URL || '/').replace(/\/$/, '') || '';
+  const text = `${location.protocol}//${location.host}${basePath}/api/v1/webhook_test/${id}`;
 
   const { data } = useFetchWebhookTrace(true);
 

@@ -14,11 +14,15 @@
 #  limitations under the License.
 #
 
+import os
 from enum import Enum, IntEnum
 from strenum import StrEnum
 
 SERVICE_CONF = "service_conf.yaml"
 RAG_FLOW_SERVICE_NAME = "ragflow"
+
+# Base path for all RAGFlow routes (e.g. "/ragflow" for deployment under /ragflow/)
+RAGFLOW_BASE_PATH = os.environ.get("RAGFLOW_BASE_PATH", "/ragflow")
 
 
 class CustomEnum(Enum):
